@@ -1,5 +1,6 @@
 # https://www.doxygen.nl/manual/markdown.html#markdown_extra
 # https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax
+cmake_minimum_required(VERSION 3.22)
 
 find_package(Doxygen REQUIRED)
 

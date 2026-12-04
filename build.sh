@@ -112,3 +112,9 @@ done
 	wasm_compat.c -o build/wasm/wasm_compat.o
 "$wasm_ld" -r -o lib/box3d_wasm.o build/wasm/*.o
 rm -rf build/wasm
+
+echo "Building Docs"
+cd docs
+cmake -S . -B build
+cmake --build build
+cd ..

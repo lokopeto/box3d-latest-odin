@@ -9,7 +9,7 @@ DEFAULT_MASK_BITS     :: max(u64)
 
 // The task type for the pull model.
 // @ingroup world
-TaskType :: enum {
+TaskType :: enum c.int {
 	taskPairs,		     //< Finding pairs of potentially colliding shapes. The broad-phase.
 	taskCollide,		   //< Computing contact manifolds. The narrow-phase.
 	taskTreeRebuild, //< Rebuilding the bounding volume hierarchy. A long running side task.
@@ -290,10 +290,10 @@ WorldDef :: struct {
 	isotropicInertiaTolerance: f32,
 
 	// Optional mixing callback for friction. The default uses sqrt(frictionA * frictionB).
-	frictionCallback: ^FrictionCallback,
+	frictionCallback: FrictionCallback,
 
 	// Optional mixing callback for restitution. The default uses max(restitutionA, restitutionB).
-	restitutionCallback: ^RestitutionCallback,
+	restitutionCallback: RestitutionCallback,
 
 	// Can bodies go to sleep to improve performance
 	enableSleep: bool,
@@ -310,10 +310,10 @@ WorldDef :: struct {
 	workerCount: u32,
 
 	// function to spawn task
-	enqueueTask: ^EnqueueTaskCallback,
+	enqueueTask: EnqueueTaskCallback,
 
 	// function to finish a task. Blocks and helps make progress.
-	finishTask: ^FinishTaskCallback,
+	finishTask: FinishTaskCallback,
 
 	// User context that is provided to enqueueTask and finishTask
 	userTaskContext: rawptr,
@@ -323,10 +323,10 @@ WorldDef :: struct {
 
 	// Used to create debug draw shapes. This is called when a shape is
 	// first drawn using DebugDraw.
-	createDebugShape: ^CreateDebugShapeCallback,
+	createDebugShape: CreateDebugShapeCallback,
 
 	// Used to destroy debug draw shapes. This is called when a shape is modified or destroyed.
-	destroyDebugShape: ^DestroyDebugShapeCallback,
+	destroyDebugShape: DestroyDebugShapeCallback,
 
 	// This is passed to the debug shape callbacks to provide a user context.
 	userDebugShapeContext: rawptr,
@@ -3155,16 +3155,16 @@ Task :: struct {
 // @ingroup world
 TaskBatch :: struct {
 	// The regular tasks that must be executed in this stage.
-	tasks: ^Task,
+	tasks: [^]Task,
 
 	// The task count.
-	count: int,
+	count: c.int,
 
 	// Earlier tasks that must now be joined before the next stage.
-	joinTasks: Task,
+	joinTasks: [^]Task,
 
 	// The join task count.
-	joinCount: int,
+	joinCount: c.int,
 }
 
 // This is sent to the user for debug shape creation. The user should know the type in case they

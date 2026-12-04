@@ -112,12 +112,12 @@ AABB_MARGIN_FRACTION :: 0.125
 // The time that a body must be still before it will go to sleep. In seconds.
 TIME_TO_SLEEP :: 0.5
 
-/// The maximum number of restitution iterations. Needed to avoid a solver overflow.
+// The maximum number of restitution iterations. Needed to avoid a solver overflow.
 MAX_RESTITUTION_ITERATIONS :: 63
 
-/// The maximum number of contact manifolds between shape pairs. Excess manifolds are dropped using heuristics until
-/// this number is reached. Culling can lead to contact dither across time steps. Contact recycling mitigates the
-/// dithering.
+// The maximum number of contact manifolds between shape pairs. Excess manifolds are dropped using heuristics until
+// this number is reached. Culling can lead to contact dither across time steps. Contact recycling mitigates the
+// dithering.
 MAX_MANIFOLDS :: 8
 
 // The maximum number of contact points between two touching shapes.

@@ -237,7 +237,7 @@ foreign lib {
  
  // The pull model for tasking. Instead of getting task callbacks from b3World_Step you can call
  // this to kick off a step and get an array of tasks to execute.
- World_BeginStep :: proc(worldId: WorldId, timeStep: c.float, subStepCount: int) -> TaskBatch ---
+ World_BeginStep :: proc(worldId: WorldId, timeStep: f32, subStepCount: c.int) -> TaskBatch ---
  
  // Call this after executing each task batch. The step is done when the batch is empty.
  World_ContinueStep :: proc(worldId: WorldId) -> TaskBatch ---
